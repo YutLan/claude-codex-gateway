@@ -1,139 +1,123 @@
 <svg width="1400" height="860" viewBox="0 0 1400 860" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Claude Codex Gateway Architecture</title>
-  <desc id="desc">A polished architecture diagram showing Claude Code clients talking to a local Claude-compatible gateway, which forwards through ccproxy-api to Codex upstream while reusing local Codex auth.</desc>
+  <title id="title">Claude Codex Gateway Core Architecture</title>
+  <desc id="desc">A spacious architecture diagram showing Claude Code clients talking to a local Anthropic-compatible gateway, which routes through ccproxy-api into Codex while reusing local login state.</desc>
   <defs>
-    <linearGradient id="bg" x1="100" y1="40" x2="1260" y2="820" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0B1220"/>
-      <stop offset="1" stop-color="#101B2F"/>
+    <linearGradient id="bg" x1="120" y1="60" x2="1280" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1324"/>
+      <stop offset="1" stop-color="#101A30"/>
     </linearGradient>
-    <radialGradient id="glow-left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280 250) rotate(32.8) scale(420 320)">
-      <stop stop-color="#F0B55D" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#F0B55D" stop-opacity="0"/>
+    <radialGradient id="amber-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(510 350) rotate(46) scale(380 270)">
+      <stop stop-color="#F0A54C" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#F0A54C" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow-right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 250) rotate(144) scale(380 320)">
-      <stop stop-color="#5ED2C0" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#5ED2C0" stop-opacity="0"/>
+    <radialGradient id="mint-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 340) rotate(135) scale(300 240)">
+      <stop stop-color="#54D3BD" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#54D3BD" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="panel" x1="210" y1="180" x2="1130" y2="760" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#101A2B" stop-opacity="0.88"/>
-      <stop offset="1" stop-color="#0C1524" stop-opacity="0.96"/>
+    <linearGradient id="panel" x1="70" y1="80" x2="1330" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1728" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#0A1220" stop-opacity="0.98"/>
     </linearGradient>
-    <linearGradient id="client-card" x1="0" y1="0" x2="300" y2="220" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#14233A"/>
-      <stop offset="1" stop-color="#0F1C31"/>
+    <linearGradient id="left-card" x1="0" y1="0" x2="260" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122238"/>
+      <stop offset="1" stop-color="#0D1B2E"/>
     </linearGradient>
-    <linearGradient id="gateway-card" x1="470" y1="220" x2="930" y2="660" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#201814"/>
-      <stop offset="0.5" stop-color="#3A2612"/>
+    <linearGradient id="center-card" x1="0" y1="0" x2="420" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#261B14"/>
+      <stop offset="0.45" stop-color="#3B2615"/>
       <stop offset="1" stop-color="#241913"/>
     </linearGradient>
-    <linearGradient id="code-card" x1="0" y1="0" x2="350" y2="230" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#142A2B"/>
-      <stop offset="1" stop-color="#102124"/>
+    <linearGradient id="right-card" x1="0" y1="0" x2="290" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122726"/>
+      <stop offset="1" stop-color="#0E1F23"/>
     </linearGradient>
-    <linearGradient id="upstream-card" x1="960" y1="604" x2="1270" y2="740" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#16334F"/>
-      <stop offset="1" stop-color="#112841"/>
+    <linearGradient id="upstream" x1="0" y1="0" x2="290" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16324C"/>
+      <stop offset="1" stop-color="#10243D"/>
     </linearGradient>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#02060D" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#02060D" flood-opacity="0.35"/>
     </filter>
     <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#02060D" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#02060D" flood-opacity="0.22"/>
     </filter>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M2 2L10 6L2 10" stroke="#C8D8E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+      <path d="M2 2L11 7L2 12" stroke="#D0DCE8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <pattern id="grid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" stroke="#8CA0B8" stroke-opacity="0.08"/>
+    <pattern id="grid" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" stroke="#91A5BA" stroke-opacity="0.07"/>
     </pattern>
   </defs>
 
   <rect width="1400" height="860" rx="36" fill="url(#bg)"/>
   <rect width="1400" height="860" rx="36" fill="url(#grid)"/>
-  <ellipse cx="286" cy="244" rx="360" ry="250" fill="url(#glow-left)"/>
-  <ellipse cx="1110" cy="244" rx="330" ry="240" fill="url(#glow-right)"/>
+  <ellipse cx="520" cy="360" rx="360" ry="250" fill="url(#amber-glow)"/>
+  <ellipse cx="1080" cy="340" rx="270" ry="220" fill="url(#mint-glow)"/>
 
   <g filter="url(#shadow)">
-    <rect x="54" y="52" width="1292" height="756" rx="32" fill="url(#panel)" stroke="#243449"/>
+    <rect x="56" y="52" width="1288" height="756" rx="34" fill="url(#panel)" stroke="#213147"/>
   </g>
 
-  <rect x="92" y="92" width="126" height="32" rx="16" fill="#15243A" stroke="#294565"/>
-  <text x="116" y="114" fill="#8FB3D7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.8">CORE IDEA</text>
-  <text x="92" y="174" fill="#F4F7FB" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700">Claude Code on top, Codex underneath.</text>
-  <text x="92" y="218" fill="#97AABD" font-family="Arial, Helvetica, sans-serif" font-size="28">Expose a local Codex login as an Anthropic-compatible localhost gateway without patching Claude Code itself.</text>
+  <rect x="96" y="92" width="132" height="34" rx="17" fill="#15253E" stroke="#294564"/>
+  <text x="121" y="115" fill="#96B7D8" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.7">CORE IDEA</text>
 
-  <text x="122" y="306" fill="#7F95AD" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">CLIENTS</text>
-  <text x="558" y="306" fill="#E3B66E" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">LOCAL GATEWAY</text>
-  <text x="1012" y="306" fill="#7FD7C8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">CODEX SIDE</text>
+  <text x="96" y="180" fill="#F4F8FC" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700">Claude Code</text>
+  <text x="96" y="242" fill="#F4F8FC" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700">meets local Codex.</text>
+  <text x="96" y="292" fill="#95AABE" font-family="Arial, Helvetica, sans-serif" font-size="28">Anthropic on the outside. Codex on the inside.</text>
+
+  <text x="122" y="372" fill="#7E95AF" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">CLIENTS</text>
+  <text x="560" y="372" fill="#E7B96F" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">LOCAL GATEWAY</text>
+  <text x="1014" y="372" fill="#88DACD" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">CODEX SIDE</text>
 
   <g filter="url(#soft-shadow)">
-    <rect x="110" y="338" width="300" height="180" rx="28" fill="url(#client-card)" stroke="#263B57"/>
+    <rect x="110" y="404" width="272" height="252" rx="30" fill="url(#left-card)" stroke="#263B57"/>
   </g>
-  <rect x="138" y="366" width="130" height="34" rx="17" fill="#1B2C47" stroke="#314B6B"/>
-  <text x="164" y="389" fill="#A9C4DF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">CLI CLIENT</text>
-  <text x="138" y="439" fill="#F5F8FC" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Claude Code CLI</text>
-  <text x="138" y="484" fill="#A4B6C8" font-family="Arial, Helvetica, sans-serif" font-size="24">Run `claude` in terminal</text>
-  <text x="138" y="518" fill="#A4B6C8" font-family="Arial, Helvetica, sans-serif" font-size="24">Anthropic Messages-style requests</text>
-
-  <g filter="url(#soft-shadow)">
-    <rect x="110" y="554" width="300" height="180" rx="28" fill="url(#client-card)" stroke="#263B57"/>
-  </g>
-  <rect x="138" y="582" width="160" height="34" rx="17" fill="#1B2C47" stroke="#314B6B"/>
-  <text x="164" y="605" fill="#A9C4DF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">EDITOR CLIENT</text>
-  <text x="138" y="655" fill="#F5F8FC" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">VS Code Extension</text>
-  <text x="138" y="700" fill="#A4B6C8" font-family="Arial, Helvetica, sans-serif" font-size="24">Claude Code panel UI</text>
-  <text x="138" y="734" fill="#A4B6C8" font-family="Arial, Helvetica, sans-serif" font-size="24">Uses the same Anthropic API surface</text>
+  <text x="140" y="460" fill="#F5F8FC" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700">Claude Code</text>
+  <text x="140" y="498" fill="#A3B6C8" font-family="Arial, Helvetica, sans-serif" font-size="24">Two familiar entry points.</text>
+  <rect x="140" y="544" width="100" height="38" rx="19" fill="#1A2C47" stroke="#324B69"/>
+  <text x="172" y="569" fill="#A8C4DF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">CLI</text>
+  <rect x="256" y="544" width="106" height="38" rx="19" fill="#1A2C47" stroke="#324B69"/>
+  <text x="280" y="569" fill="#A8C4DF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">VS Code</text>
+  <text x="140" y="620" fill="#DCE6EF" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">Both speak the Anthropic</text>
+  <text x="140" y="652" fill="#DCE6EF" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">Messages API.</text>
 
   <g filter="url(#shadow)">
-    <rect x="482" y="334" width="436" height="422" rx="34" fill="url(#gateway-card)" stroke="#A46C33"/>
+    <rect x="476" y="404" width="430" height="252" rx="34" fill="url(#center-card)" stroke="#A56F35"/>
   </g>
-  <rect x="516" y="366" width="148" height="34" rx="17" fill="#4B3118" stroke="#99642D"/>
-  <text x="546" y="389" fill="#F5D9A3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">PUBLIC ENTRYPOINT</text>
-  <text x="516" y="448" fill="#FFF6E9" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">Anthropic-compatible</text>
-  <text x="516" y="494" fill="#F1D5AE" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700">localhost gateway</text>
-  <text x="516" y="536" fill="#DDBA8E" font-family="Arial, Helvetica, sans-serif" font-size="24">http://127.0.0.1:8765/codex</text>
+  <text x="510" y="456" fill="#FFF5E7" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">Local Gateway</text>
+  <text x="510" y="500" fill="#FFF5E7" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Anthropic API shim</text>
+  <text x="510" y="542" fill="#E3C194" font-family="Arial, Helvetica, sans-serif" font-size="24">http://127.0.0.1:8765/codex</text>
 
-  <rect x="516" y="576" width="368" height="88" rx="22" fill="#FFF7E9" fill-opacity="0.06" stroke="#B17B40"/>
-  <text x="544" y="621" fill="#FFF2DF" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">claude_gateway.py</text>
-  <text x="544" y="648" fill="#E8C7A1" font-family="Arial, Helvetica, sans-serif" font-size="20">Strip unsupported Claude Code fields,</text>
-  <text x="544" y="674" fill="#E8C7A1" font-family="Arial, Helvetica, sans-serif" font-size="20">add count_tokens, and normalize streaming SSE</text>
-
-  <rect x="516" y="682" width="368" height="56" rx="20" fill="#FFF7E9" fill-opacity="0.06" stroke="#B17B40"/>
-  <text x="544" y="718" fill="#FFF2DF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">launchd + shell scripts</text>
-  <text x="754" y="718" fill="#E8C7A1" font-family="Arial, Helvetica, sans-serif" font-size="20">autostart and env wiring</text>
+  <rect x="510" y="584" width="118" height="36" rx="18" fill="#4B3118" stroke="#99642D"/>
+  <text x="535" y="608" fill="#F5D9A3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">WHAT IT ADDS</text>
+  <text x="510" y="648" fill="#F7E4C7" font-family="Arial, Helvetica, sans-serif" font-size="22">Strip unsupported fields</text>
+  <text x="510" y="678" fill="#F7E4C7" font-family="Arial, Helvetica, sans-serif" font-size="22">Add count_tokens and clean streaming SSE</text>
 
   <g filter="url(#soft-shadow)">
-    <rect x="986" y="338" width="304" height="194" rx="28" fill="url(#code-card)" stroke="#2D6B67"/>
+    <rect x="1000" y="404" width="292" height="160" rx="30" fill="url(#right-card)" stroke="#2E6C66"/>
   </g>
-  <rect x="1014" y="366" width="128" height="34" rx="17" fill="#173A39" stroke="#2E6A66"/>
-  <text x="1042" y="389" fill="#9BE1D7" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">TRANSLATION</text>
-  <text x="1014" y="441" fill="#EDFAF7" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700">ccproxy-api</text>
-  <text x="1014" y="482" fill="#ACD8D1" font-family="Arial, Helvetica, sans-serif" font-size="28">Codex plugin</text>
-  <text x="1014" y="522" fill="#9ABFB9" font-family="Arial, Helvetica, sans-serif" font-size="22">Turns Anthropic/OpenAI client input</text>
-  <text x="1014" y="552" fill="#9ABFB9" font-family="Arial, Helvetica, sans-serif" font-size="22">into Codex responses API traffic</text>
+  <text x="1030" y="458" fill="#EDFAF7" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700">ccproxy-api</text>
+  <text x="1030" y="498" fill="#AFD9D2" font-family="Arial, Helvetica, sans-serif" font-size="26">Codex plugin</text>
+  <text x="1030" y="540" fill="#9FBEB8" font-family="Arial, Helvetica, sans-serif" font-size="22">Translates Claude-facing input</text>
+  <text x="1030" y="570" fill="#9FBEB8" font-family="Arial, Helvetica, sans-serif" font-size="22">into Codex responses traffic.</text>
 
   <g filter="url(#soft-shadow)">
-    <rect x="986" y="562" width="304" height="108" rx="28" fill="#111B2A" stroke="#314560"/>
+    <rect x="1000" y="590" width="292" height="82" rx="24" fill="#111B2A" stroke="#314560"/>
   </g>
-  <text x="1014" y="616" fill="#F5F8FC" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700">Local Codex state</text>
-  <text x="1014" y="654" fill="#A4B6C8" font-family="Arial, Helvetica, sans-serif" font-size="22">Reuse `~/.codex/auth.json`</text>
+  <text x="1030" y="640" fill="#F4F8FC" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Reuse local Codex auth</text>
 
   <g filter="url(#shadow)">
-    <rect x="986" y="696" width="304" height="82" rx="28" fill="url(#upstream-card)" stroke="#35628D"/>
+    <rect x="1000" y="696" width="292" height="80" rx="24" fill="url(#upstream)" stroke="#35638E"/>
   </g>
-  <text x="1014" y="747" fill="#F1F7FD" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700">Codex upstream</text>
-  <text x="1014" y="775" fill="#B5CDE2" font-family="Arial, Helvetica, sans-serif" font-size="18">chatgpt.com/backend-api/codex/responses</text>
+  <text x="1030" y="747" fill="#F3F8FD" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Codex upstream</text>
 
-  <path d="M426 428H468" stroke="#C7D9E9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M426 644H468" stroke="#C7D9E9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M930 490H970" stroke="#C7D9E9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M1138 546V554" stroke="#C7D9E9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
-  <path d="M1138 676V688" stroke="#C7D9E9" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M396 530H458" stroke="#D0DCE8" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M920 530H982" stroke="#D0DCE8" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M1146 576V582" stroke="#D0DCE8" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M1146 680V688" stroke="#D0DCE8" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arrow)"/>
 
-  <rect x="92" y="760" width="1216" height="1" fill="#203046"/>
-  <rect x="92" y="782" width="112" height="34" rx="17" fill="#15243A" stroke="#2A435E"/>
-  <text x="124" y="805" fill="#A9C4DF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">OUTCOME</text>
-  <text x="224" y="805" fill="#F4F7FB" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Claude Code thinks it is talking to Anthropic.</text>
-  <text x="224" y="835" fill="#9AAEC2" font-family="Arial, Helvetica, sans-serif" font-size="24">Real execution is powered by your local Codex login and stays on localhost.</text>
+  <rect x="96" y="740" width="1208" height="1" fill="#1E3046"/>
+  <text x="96" y="792" fill="#F4F8FC" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Result</text>
+  <text x="184" y="792" fill="#A6B9CC" font-family="Arial, Helvetica, sans-serif" font-size="28">Claude Code thinks it is talking to Anthropic.</text>
+  <text x="96" y="828" fill="#A6B9CC" font-family="Arial, Helvetica, sans-serif" font-size="28">Real execution is powered by your local Codex login and stays on localhost.</text>
 </svg>
