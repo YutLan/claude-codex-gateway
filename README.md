@@ -2,6 +2,8 @@
 
 Run Claude Code against your local Codex login through an Anthropic-compatible localhost gateway.
 
+![Core architecture](./assets/core-idea.svg)
+
 This repository turns a locally authenticated Codex session into a Claude Code-compatible API endpoint, without patching Claude Code itself and without exposing the service beyond `127.0.0.1`.
 
 It is built around two layers:
