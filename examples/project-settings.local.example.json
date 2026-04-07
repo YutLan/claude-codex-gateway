@@ -1,0 +1,13 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8765/codex",
+    "ANTHROPIC_AUTH_TOKEN": "codex-local-proxy",
+    "ANTHROPIC_API_KEY": "codex-local-proxy",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "gpt-5.4",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "gpt-5.3-codex",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "gpt-5.2-codex",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME": "GPT-5.4",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME": "GPT-5.3 Codex",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME": "GPT-5.2 Codex"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "claudeCode.disableLoginPrompt": true,
+  "claudeCode.environmentVariables": [
+    {
+      "name": "ANTHROPIC_BASE_URL",
+      "value": "http://127.0.0.1:8765/codex"
+    },
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "value": "codex-local-proxy"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "value": "codex-local-proxy"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+      "value": "gpt-5.4"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+      "value": "gpt-5.3-codex"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+      "value": "gpt-5.2-codex"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_OPUS_MODEL_NAME",
+      "value": "GPT-5.4"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_SONNET_MODEL_NAME",
+      "value": "GPT-5.3 Codex"
+    },
+    {
+      "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME",
+      "value": "GPT-5.2 Codex"
+    }
+  ]
+}

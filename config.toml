@@ -1,0 +1,28 @@
+# CCProxy configuration for using Codex as an Anthropic-compatible backend.
+#
+# Claude Code should point to:
+#   ANTHROPIC_BASE_URL=http://127.0.0.1:8765/codex
+#   ANTHROPIC_AUTH_TOKEN=codex-local-proxy
+
+enabled_plugins = ["codex"]
+
+[server]
+host = "127.0.0.1"
+port = 8765
+workers = 1
+reload = false
+
+[logging]
+level = "WARNING"
+format = "auto"
+verbose_api = false
+
+[security]
+auth_token = "codex-local-proxy"
+
+[plugins.codex]
+enabled = true
+priority = 1
+supports_streaming = true
+inject_detection_payload = true
+detection_home_mode = "home"
