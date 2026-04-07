@@ -1,11 +1,20 @@
 # Codex Claude Proxy
 
-Expose a local Codex login as an Anthropic-compatible backend for Claude Code.
+Run Claude Code against your local Codex login through an Anthropic-compatible localhost gateway.
 
-This repository is built around two layers:
+This repository turns a locally authenticated Codex session into a Claude Code-compatible API endpoint, without patching Claude Code itself and without exposing the service beyond `127.0.0.1`.
+
+It is built around two layers:
 
 1. `ccproxy-api` does the real Codex protocol bridge
 2. `claude_gateway.py` adds the small compatibility fixes Claude Code expects
+
+Highlights:
+
+- works with Claude Code CLI and the VS Code Claude Code extension
+- supports streaming and non-streaming Anthropic Messages requests
+- adds the missing `count_tokens` endpoint Claude Code expects
+- keeps machine-specific setup out of the repository via local config and generated LaunchAgent files
 
 The public Claude-facing base URL is:
 
